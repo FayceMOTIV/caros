@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Paramètres du garage — doc ID = uid du garagiste
+    match /garages/{garageId} {
+      allow read, write: if request.auth != null && request.auth.uid == garageId;
+    }
+
+    // Données métier — isolées par garageId
+    match /clients/{docId} {
+      allow read, update, delete: if request.auth != null && resource.data.garageId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.garageId == request.auth.uid;
+    }
+
+    match /devis/{docId} {
+      allow read, update, delete: if request.auth != null && resource.data.garageId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.garageId == request.auth.uid;
+    }
+
+    match /factures/{docId} {
+      allow read, update, delete: if request.auth != null && resource.data.garageId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.garageId == request.auth.uid;
+    }
+
+    match /vehicules_vo/{docId} {
+      allow read, update, delete: if request.auth != null && resource.data.garageId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.garageId == request.auth.uid;
+    }
+
+    // Compteurs atomiques — doc ID = "{uid}_{type}"
+    match /counters/{counterId} {
+      allow read, write: if request.auth != null && counterId.matches(request.auth.uid + '_.*');
+    }
+
+    // Conversations ARIA — sous-collection par userId
+    match /aria_conversations/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Health check
+    match /__health__/{docId} {
+      allow read: if request.auth != null;
+    }
+  }
+}

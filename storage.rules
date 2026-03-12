@@ -1,0 +1,12 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Photos véhicules VO : vehicules_vo/{garageId}/{vehicleId}/{filename}
+    // Lecture publique pour affichage dans les annonces
+    match /vehicules_vo/{garageId}/{vehicleId}/{filename} {
+      allow read: if true;
+      allow write, delete: if request.auth != null && request.auth.uid == garageId;
+    }
+  }
+}
