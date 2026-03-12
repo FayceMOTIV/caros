@@ -366,6 +366,52 @@ const PAYS_EUROPE = [
   },
 ]
 
+// ─── Sites Enchères & Pro ────────────────────────────────────────────────────
+
+const SITES_ENCHERES_PRO = [
+  // Enchères France
+  { key: 'bca_fr', name: 'BCA France', color: '#1D4ED8', cat: 'Enchères', flag: '🇫🇷', desc: 'N°1 des enchères auto en France',
+    buildUrl: (c) => `https://www.bca.com/fr-fr/acheter-vehicules/${c.marque ? `?make=${encodeURIComponent(c.marque)}` : ''}` },
+  { key: 'alcopa', name: 'Alcopa Auction', color: '#DC2626', cat: 'Enchères', flag: '🇫🇷', desc: 'Enchères VN/VO · Pros exclusif',
+    buildUrl: (c) => `https://www.alcopa-auction.fr/fr/vehicules${c.marque ? `?marque=${encodeURIComponent(c.marque.toUpperCase())}` : ''}` },
+  { key: 'alliance_auto', name: 'Alliance Auto Enchères', color: '#F59E0B', cat: 'Enchères', flag: '🇫🇷', desc: 'Enchères régionales pros',
+    buildUrl: () => 'https://alliance-auto-encheres.fr/resultats' },
+  { key: 'openlane', name: 'Openlane (ex-ADESA)', color: '#7C3AED', cat: 'Enchères', flag: '🇪🇺', desc: 'Marketplace B2B européen',
+    buildUrl: (c) => `https://www.openlane.eu/fr/search${c.marque ? `?make=${encodeURIComponent(c.marque)}` : ''}` },
+  { key: 'euresys', name: 'Euresys Auction', color: '#059669', cat: 'Enchères', flag: '🇫🇷', desc: 'Enchères VO sectorielles',
+    buildUrl: () => 'https://www.euresys.fr/ventes-aux-encheres/' },
+  { key: 'aaaa_encheres', name: 'AAAA Enchères', color: '#374151', cat: 'Enchères', flag: '🇫🇷', desc: 'Enchères automobiles pros',
+    buildUrl: () => 'https://www.encheresauto.fr/' },
+  { key: 'autobid', name: 'AutoBid.fr', color: '#8B5CF6', cat: 'Enchères', flag: '🇫🇷', desc: 'Enchères VO en ligne',
+    buildUrl: () => 'https://www.autobid.fr/' },
+  // Flottes / Remarketing
+  { key: 'ald_carmarket', name: 'ALD Carmarket', color: '#2563EB', cat: 'Flotte', flag: '🇫🇷', desc: 'Cession de flotte ALD Automotive',
+    buildUrl: (c) => `https://www.aldcarmarket.com/fr${c.marque ? `?make=${encodeURIComponent(c.marque)}` : ''}` },
+  { key: 'arval', name: 'Arval Remarketing', color: '#EF4444', cat: 'Flotte', flag: '🇫🇷', desc: 'VO flotte Arval · ex-location',
+    buildUrl: () => 'https://www.arvalremarketing.com/fr-fr/' },
+  { key: 'leaseplan', name: 'LeasePlan', color: '#10B981', cat: 'Flotte', flag: '🇫🇷', desc: 'Véhicules de leasing LeasePlan',
+    buildUrl: () => 'https://fleet.leaseplan.fr/' },
+  { key: 'alphabet', name: 'Alphabet Fleet', color: '#1E40AF', cat: 'Flotte', flag: '🇩🇪', desc: 'Cession flotte BMW Group',
+    buildUrl: () => 'https://www.alphabet.com/fr-fr/' },
+  { key: 'fleetback', name: 'Fleetback', color: '#6366F1', cat: 'Flotte', flag: '🇫🇷', desc: 'Remarketing flotte multi-marques',
+    buildUrl: () => 'https://www.fleetback.com/fr' },
+  { key: 'fleetzone', name: 'FleetZone', color: '#0EA5E9', cat: 'Flotte', flag: '🇪🇺', desc: 'Véhicules de flotte européens',
+    buildUrl: (c) => `https://www.fleetzone.eu/fr${c.marque ? `?make=${encodeURIComponent(c.marque)}` : ''}` },
+  // B2B Remarketing
+  { key: 'autorola', name: 'Autorola', color: '#F59E0B', cat: 'B2B', flag: '🌐', desc: 'Marketplace B2B européenne n°1',
+    buildUrl: (c) => `https://www.autorola.fr/wholesale-vehicles/${c.marque ? `?make=${encodeURIComponent(c.marque.toUpperCase())}` : ''}` },
+  { key: 'carnext_b2b', name: 'CarNext B2B', color: '#2563EB', cat: 'B2B', flag: '🌐', desc: 'Ex-flotte LeasePlan Europe',
+    buildUrl: (c) => `https://b2b.carnext.com/fr-FR${c.marque ? `?make=${encodeURIComponent(c.marque)}` : ''}` },
+  { key: 'kvd_cars', name: 'KVD Cars', color: '#0F172A', cat: 'B2B', flag: '🇸🇪', desc: 'Enchères nord-européennes',
+    buildUrl: (c) => `https://www.kvdcars.com/used-cars${c.marque ? `?make=${encodeURIComponent(c.marque)}` : ''}` },
+  { key: 'bca_europe', name: 'BCA Europe', color: '#1D4ED8', cat: 'B2B', flag: '🇪🇺', desc: 'BCA Group · toute l\'Europe',
+    buildUrl: (c) => `https://www.bca.com/en-gb/buy-vehicles${c.marque ? `?make=${encodeURIComponent(c.marque)}` : ''}` },
+  { key: 'indicata', name: 'Indicata Market', color: '#374151', cat: 'B2B', flag: '🌐', desc: 'Analyse marché VO pro',
+    buildUrl: () => 'https://indicata.com/fr/' },
+]
+
+const ENCHERES_CATEGORIES = ['Enchères', 'Flotte', 'B2B']
+
 // ─── Stock ─────────────────────────────────────────────────────────────────
 
 const statutBadge = {
@@ -508,6 +554,7 @@ export default function SourcingVO() {
 
   const TABS = [
     { key: 'recherche', label: '🔍 Rechercher' },
+    { key: 'encheres', label: '🏷️ Enchères & Pro' },
     { key: 'stock', label: '🚗 Mon stock' },
   ]
 
@@ -668,6 +715,77 @@ export default function SourcingVO() {
               </div>
             </Card>
           )}
+        </div>
+      )}
+
+      {/* ── TAB ENCHÈRES & PRO ── */}
+      {tab === 'encheres' && (
+        <div className="space-y-4">
+          <Card>
+            <p className="text-sm text-[#9CA3AF] mb-4">
+              Sources professionnelles pour acheter votre stock VO : salles des ventes, cessions de flotte et plateformes B2B.
+              Renseignez une marque pour filtrer les résultats sur les sites qui le supportent.
+            </p>
+            <div className="flex flex-wrap gap-3 items-end">
+              <div className="w-40">
+                <Input label="Marque" placeholder="Renault" value={criteres.marque} onChange={e => setCriteres({ ...criteres, marque: e.target.value })} />
+              </div>
+              <div className="w-40">
+                <Input label="Modèle" placeholder="Mégane" value={criteres.modele} onChange={e => setCriteres({ ...criteres, modele: e.target.value })} />
+              </div>
+              <Button
+                onClick={() => SITES_ENCHERES_PRO.forEach((s, i) => setTimeout(() => window.open(s.buildUrl(criteres), '_blank'), i * 150))}
+              >
+                🚀 Tout ouvrir ({SITES_ENCHERES_PRO.length} sources)
+              </Button>
+              {criteres.marque && (
+                <button onClick={() => setCriteres(emptyCriteres)} className="text-xs text-[#9CA3AF] hover:text-[#F9FAFB] px-2 py-2">Effacer</button>
+              )}
+            </div>
+          </Card>
+
+          {ENCHERES_CATEGORIES.map(cat => {
+            const sites = SITES_ENCHERES_PRO.filter(s => s.cat === cat)
+            const catColors = { 'Enchères': '#EF4444', 'Flotte': '#10B981', 'B2B': '#F59E0B' }
+            const catIcons = { 'Enchères': '🏷️', 'Flotte': '🚗', 'B2B': '🤝' }
+            return (
+              <Card key={cat}>
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="text-base">{catIcons[cat]}</span>
+                  <h3 className="text-sm font-semibold text-[#F9FAFB]">{cat}</h3>
+                  <span className="text-xs text-[#6B7280] bg-[#1F2937] px-2 py-0.5 rounded-full">{sites.length} sites</span>
+                  {cat === 'Enchères' && <span className="text-xs text-[#9CA3AF]">— réservé aux professionnels</span>}
+                  {cat === 'Flotte' && <span className="text-xs text-[#9CA3AF]">— ex-location / leasing</span>}
+                  {cat === 'B2B' && <span className="text-xs text-[#9CA3AF]">— import / remarketing Europe</span>}
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2">
+                  {sites.map(s => (
+                    <a
+                      key={s.key}
+                      href={s.buildUrl(criteres)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between p-2.5 rounded-lg border border-[#1F2937] hover:bg-[#1F2937] bg-[#090A0F] transition-all group"
+                      style={{ borderLeftColor: s.color, borderLeftWidth: '3px' }}
+                    >
+                      <div className="flex-1 min-w-0 mr-2">
+                        <p className="text-xs font-medium text-[#F9FAFB] truncate group-hover:text-white">{s.flag} {s.name}</p>
+                        <p className="text-[10px] text-[#6B7280] truncate">{s.desc}</p>
+                      </div>
+                      <span className="text-[#6B7280] group-hover:text-[#F9FAFB] text-xs flex-shrink-0">→</span>
+                    </a>
+                  ))}
+                </div>
+              </Card>
+            )
+          })}
+
+          <Card>
+            <p className="text-xs text-[#6B7280]">
+              <span className="text-[#F9FAFB] font-medium">Accès pro requis</span> — La plupart de ces plateformes nécessitent un compte professionnel (SIRET + agrément garage).
+              BCA et Alcopa exigent une inscription préalable. Autorola et Openlane sont ouverts aux revendeurs auto agréés.
+            </p>
+          </Card>
         </div>
       )}
 
